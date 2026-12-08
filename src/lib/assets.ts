@@ -3,6 +3,7 @@ const uploads = 'https://thetourismlab.com/wp-content/uploads';
 export const assets = {
   logo: `${uploads}/2026/05/thetourismlab-logo-vector-white.png`,
   hero: '/images/hero-home.webp',
+  homeHero: '/images/pexels-ushindinamegabe-14712768.jpg',
   ship: '/images/sunset-ship.webp',
   ships: '/images/two-ships.webp',
   ocean: '/images/ocean-ship.webp',
