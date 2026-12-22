@@ -19,7 +19,7 @@ const { page, topic } = Astro.props;
   <section class="listing-intro"><div class="wrap listing-intro-grid">
     <div><p class="eyebrow">LATEST STORIES</p><h2>Read by <em>area of interest</em></h2></div><div><p>Perspectives and ideas from across the tourism ecosystem.</p><EditorialFilters active={topic.slug} /></div>
   </div></section>
-  <section class="section-pad section-tinted"><div class="wrap">
+  <section class="section-pad section-tinted listing-results"><div class="wrap">
     {page.data[0] ? <><FeaturedStory post={page.data[0]} label={topic.name} /><div class="more-heading"><h2>More from the series</h2><span>{Math.max(page.data.length - 1, 0)} stories</span></div><div class="card-grid">{page.data.slice(1).map((post) => <ArticleCard post={post} label={topic.name} />)}</div></> : <p>No stories have been published in this area yet.</p>}
     <Pagination page={page} label={`${topic.name} editorial pages`} basePath={`/editorial-series/area/${topic.slug}`} />
   </div></section>

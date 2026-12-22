@@ -4,7 +4,7 @@ export const assets = {
   homeHero: '/images/pexels-ushindinamegabe-14712768.jpg',
   homeEditorial: '/images/hero-azamara-journey.jpg',
   aboutHero: '/images/hero-sailing-cruise.png',
-  teamHero: '/images/pexels-ushindinamegabe-14712768.jpg',
+  teamHero: '/images/ocean-cruise-upscale-4x.jpg',
   clientsHero: '/images/hero-azamara-journey.jpg',
   ship: '/images/sunset-ship.webp',
   ships: '/images/two-ships.webp',

@@ -27,7 +27,7 @@ const periods = newsPeriods(topic, allPosts);
       {periods.map((period) => <a href={`/industry-news/${topic.slug}/date/${period.value}/`} aria-current={activePeriod === period.value ? 'page' : undefined}>{period.label}</a>)}
     </nav>}</div>
   </div></section>
-  <section class="section-pad section-tinted"><div class="wrap">
+  <section class="section-pad section-tinted listing-results"><div class="wrap">
     {page.data[0] ? <><FeaturedStory post={page.data[0]} label={topic.name} secondaryLabel="Industry news" /><div class="more-heading"><h2>{intro.moreHeading}</h2><span>{Math.max(page.data.length - 1, 0)} stories</span></div><div class="card-grid">{page.data.slice(1).map((post) => <ArticleCard post={post} label={topic.name} secondaryLabel="Industry news" />)}</div></> : <p>No stories have been published in this category yet.</p>}
     <Pagination page={page} label={`${topic.name} pages`} basePath={`/industry-news/${topic.slug}${activePeriod ? `/date/${activePeriod}` : ''}`} />
   </div></section>
