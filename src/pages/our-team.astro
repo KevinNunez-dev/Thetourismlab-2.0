@@ -25,7 +25,7 @@ const contributors = [
   <section class="section-pad section-tinted"><div class="wrap">
     <div class="section-heading"><div><p class="eyebrow">MEET THE PEOPLE BEHIND THE TOURISM LAB</p><h2>One team, <em>many perspectives</em></h2></div><p>Strategy, storytelling, business development, and tourism expertise — all in one team focused on helping brands grow with clarity and purpose.</p></div>
     <div class="team-label"><span>CORE TEAM</span><span>02</span></div>
-    <div class="portrait-grid">{core.map((person) => <article><img src={person.image} alt={person.name} loading="lazy" /><p class="tag">Core team</p><h3>{person.name}</h3><p>{person.role}</p></article>)}</div>
+    <div class="portrait-grid core-team-grid">{core.map((person) => <article><img src={person.image} alt={person.name} loading="lazy" /><p class="tag">Core team</p><h3>{person.name}</h3><p>{person.role}</p></article>)}</div>
     <div class="team-label"><span>EDITORIAL CONTRIBUTORS</span><span>03</span></div>
     <div class="portrait-grid">{contributors.map((person) => <article><img src={person.image} alt={person.name} loading="lazy" /><p class="tag">Editorial series</p><h3>{person.name}</h3><p>{person.role}</p></article>)}</div>
   </div></section>

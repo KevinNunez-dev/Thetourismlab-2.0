@@ -1,7 +1,7 @@
 import type { Topic, WordPressPost } from './wordpress';
 
 export const newsImages: Record<string, string> = {
-  'cruise-lines': '/images/hero-explora-ii.jpg',
+  'cruise-lines': '/images/sunset-ship.webp',
   'ports-and-destinations': '/images/hero-antigua.jpg',
   'travel-and-tourism': '/images/aerial-view-of-a-white-sand.jpg',
   sustainability: '/images/hero-sustainability-ship.jpg',
