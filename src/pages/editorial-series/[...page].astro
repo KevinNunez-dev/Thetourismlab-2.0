@@ -4,6 +4,8 @@ import PageHero from '../../components/PageHero.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import FeaturedStory from '../../components/FeaturedStory.astro';
 import EditorialFilters from '../../components/EditorialFilters.astro';
+import Pagination from '../../components/Pagination.astro';
+import { assets } from '../../lib/assets';
 import { editorialCategory, getPosts, inCategories } from '../../lib/wordpress';
 import type { GetStaticPaths } from 'astro';
 export const getStaticPaths = (async ({ paginate }) => {
@@ -13,7 +15,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props;
 ---
 <Layout title="Editorial Series" description="Analysis and perspectives from the people shaping cruises, ports, destinations and travel.">
-  <PageHero eyebrow="HOME / EDITORIAL SERIES" title="Editorial Series" description="Analysis and perspectives from the people shaping cruises, ports, destinations and travel." stats={[{value: String(page.total), label: 'STORIES'}, {value: '4', label: 'AREAS'}]} />
+  <PageHero eyebrow="HOME / EDITORIAL SERIES" title="Editorial Series" description="Analysis and perspectives from the people shaping cruises, ports, destinations and travel." image={assets.homeEditorial} />
   <section class="listing-intro"><div class="wrap listing-intro-grid">
     <div><p class="eyebrow">LATEST STORIES</p><h2>Read by <em>area of interest</em></h2></div><div><p>Our editorial series gives B2B context to the conversations moving the global tourism ecosystem — from the ports reshaping cruise itineraries to the people behind every guest experience.</p><EditorialFilters /></div>
   </div></section>
@@ -21,8 +23,6 @@ const { page } = Astro.props;
     {page.data[0] && <FeaturedStory post={page.data[0]} label="Editorial series" />}
     <div class="more-heading"><h2>More from the series</h2><span>{Math.max(page.data.length - 1, 0)} stories</span></div>
     <div class="card-grid">{page.data.slice(1).map((post) => <ArticleCard post={post} label="Editorial series" />)}</div>
-    <nav class="pagination" aria-label="Editorial pages">
-      {page.url.prev && <a href={page.url.prev}>← Previous</a>}<span>Page {page.currentPage} of {page.lastPage}</span>{page.url.next && <a href={page.url.next}>Next →</a>}
-    </nav>
+    <Pagination page={page} label="Editorial pages" basePath="/editorial-series" />
   </div></section>
 </Layout>

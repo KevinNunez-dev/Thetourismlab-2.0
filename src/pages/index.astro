@@ -10,7 +10,7 @@ const editorial = inCategories(posts, [editorialCategory]);
   <section class="home-hero" style={`--hero-image: url("${assets.homeHero}")`}>
     <div class="wrap home-hero-content">
       <p class="eyebrow light">THE TOURISM LAB</p>
-      <h1>We Connect<br />the Dots<br />for <em>You</em></h1>
+      <h1>We Connect the Dots<br />for <em>You</em></h1>
       <p class="hero-intro">Industry stories, expert perspectives,<br />and ideas moving tourism forward.</p>
       <form class="hero-search" action="/search/" method="get" role="search">
         <label class="sr-only" for="home-search">Search stories</label><input id="home-search" type="search" name="q" placeholder="Search here..." required /><button type="submit" aria-label="Search stories">⌕</button>
@@ -56,7 +56,7 @@ const editorial = inCategories(posts, [editorialCategory]);
     return stories.length > 0 && <section class:list={['topic-section', 'section-pad', { 'section-tinted': index === 3 }]}>
       <div class="wrap">
         <div class="section-heading"><div><p class="eyebrow">INDUSTRY NEWS</p><h2>{topic.name}</h2></div><a class="text-link" href={`/industry-news/${topic.slug}/`}>View all <span aria-hidden="true">→</span></a></div>
-        <div class:list={['card-grid', { 'card-grid-two': index !== 0 }]}>{stories.map((post) => <ArticleCard post={post} label={topic.name} />)}</div>
+        <div class:list={['card-grid', { 'card-grid-two': index !== 0 }]}>{stories.map((post) => <ArticleCard post={post} label={topic.name} secondaryLabel="Industry news" />)}</div>
       </div>
     </section>;
   })}

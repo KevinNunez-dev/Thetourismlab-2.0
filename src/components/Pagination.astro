@@ -1,0 +1,16 @@
+---
+import type { Page } from 'astro';
+interface Props { page: Page<unknown>; label: string; basePath: string; }
+const { page, label, basePath } = Astro.props;
+const first = Math.max(1, Math.min(page.currentPage - 2, page.lastPage - 4));
+const last = Math.min(page.lastPage, Math.max(5, first + 4));
+const pageNumbers = Array.from({ length: last - first + 1 }, (_, index) => first + index);
+const hrefFor = (number: number) => number === 1 ? `${basePath.replace(/\/?$/, '/')}` : `${basePath.replace(/\/?$/, '/')}${number}`;
+---
+<nav class="pagination" aria-label={label}>
+  {page.url.prev && <a class="pagination-direction" href={page.url.prev}>Previous</a>}
+  {pageNumbers.map((number) => number === page.currentPage
+    ? <span class="page-number is-current" aria-current="page">{number}</span>
+    : <a class="page-number" href={hrefFor(number)}>{number}</a>)}
+  {page.url.next && <a class="pagination-direction pagination-next" href={page.url.next}>Next <span aria-hidden="true">→</span></a>}
+</nav>

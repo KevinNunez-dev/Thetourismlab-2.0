@@ -55,7 +55,7 @@ Turnstile reduces automated abuse but does not replace rate limiting. Configure 
 ## Before presenting or launching
 
 - The kit calls for Editorial Today and Neulis Sans. They are not included in the supplied assets, so system serif and sans-serif fallbacks are used until appropriately licensed font files are supplied. The header uses the existing white WordPress logo. The hero, section and team images are optimized from the supplied mockup PDFs; confirm licensing and client approval for all photography before public launch.
-- Newsletter subscription is not yet integrated. Connect an approved provider and privacy policy before enabling subscriptions.
+- Newsletter sign-ups use the same Cloudflare Email Service and Turnstile configuration as the contact form. They send the submitted address to `info@thetourismlab.com` for enrollment; connect a dedicated mailing-list provider if automated list management is required.
 - Topic mappings in `src/lib/wordpress.ts` use the current WordPress category IDs. Editorial and industry-news categories are separate in WordPress. Update the mappings if the CMS taxonomy changes.
 - The prototype generates articles at `/stories/<slug>/`; existing WordPress articles use root-level paths. Plan and test redirects, canonical URLs, sitemap, metadata, analytics, accessibility and performance before a domain cutover. In particular, do not point the WordPress API origin at the new frontend without arranging a separate accessible WordPress origin.
 - WordPress article HTML is rendered as supplied by the CMS. Only trusted editors should be allowed to publish; review sanitization and embeds for your production security requirements.

@@ -1,7 +1,7 @@
 ---
-import { formatDate, imageFor, plainText, type WordPressPost } from '../lib/wordpress';
-interface Props { post: WordPressPost; label?: string; }
-const { post, label = 'Industry news' } = Astro.props;
+import { formatDate, imageFor, plainText, topicForPost, type WordPressPost } from '../lib/wordpress';
+interface Props { post: WordPressPost; label?: string; secondaryLabel?: string; }
+const { post, label = 'Industry news', secondaryLabel = topicForPost(post)?.name } = Astro.props;
 const image = imageFor(post);
 ---
 <article class="article-card">
@@ -9,7 +9,7 @@ const image = imageFor(post);
     {image?.source_url ? <img src={image.source_url} alt="" loading="lazy" /> : <span class="image-placeholder">THE TOURISM LAB</span>}
   </a>
   <div class="card-body">
-    <p class="tag">{label}</p>
+    <div class="card-tags"><p class="tag">{label}</p>{secondaryLabel && secondaryLabel !== label && <p class="tag tag-secondary">{secondaryLabel}</p>}</div>
     <h3><a href={`/stories/${post.slug}/`}>{plainText(post.title.rendered)}</a></h3>
     <p class="byline">{post._embedded?.author?.[0]?.name || 'The Tourism Lab'} <span>·</span> <time datetime={post.date.slice(0, 10)}>{formatDate(post.date)}</time></p>
   </div>

@@ -13,8 +13,14 @@ const audiences = [
 const services = ['Strategic positioning & business development', 'Marketing, communication & storytelling', 'Matchmaking with the industry', 'Partnerships, events & experiences'];
 ---
 <Layout title="Who We Serve">
-  <PageHero eyebrow="HOME / WHO WE SERVE" title="Who We Serve" description="The key players shaping the future of tourism — and the strategy, visibility and relationships they need to grow." image={assets.ship} stats={[{value:'6',label:'AUDIENCES'},{value:'4',label:'SERVICES'}]} />
+  <PageHero eyebrow="HOME / WHO WE SERVE" title="Who We Serve" description="The key players shaping the future of tourism — and the strategy, visibility and relationships they need to grow." image={assets.clientsHero} />
   <section class="listing-intro"><div class="wrap listing-intro-grid"><div><p class="eyebrow">WHO WE SERVE</p><h2>Partners of <em>the tourism ecosystem</em></h2></div><p class="lead">From cruise lines to hospitality brands and public-private alliances, we support those who seek strategic direction, stronger visibility, and meaningful relationships.</p></div></section>
   <section class="section-pad section-tinted"><div class="wrap"><div class="audience-grid">{audiences.map(([title, description, image]) => <article class="audience-card"><img src={image} alt="" loading="lazy" /><p class="tag">Who we serve</p><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
-  <section class="focus-section section-pad services-section" style={`--map-image: url("${assets.map}")`}><div class="wrap"><div class="section-heading on-dark"><div><p class="eyebrow light">WHAT WE DO</p><h2>We help destinations,<br />brands, and tourism<br />organizations grow with<br /><em>clarity, purpose, and impact</em></h2></div></div><div class="services-grid">{services.map((service, i) => <div><span>0{i + 1}</span><h3>{service}</h3></div>)}</div></div></section>
+  <section class="focus-section section-pad services-section" style={`--map-image: url("${assets.map}")`}><div class="wrap"><div class="section-heading on-dark"><div><p class="eyebrow light">WHAT WE DO</p><h2>We help destinations, brands, and tourism organizations grow with <em>clarity, purpose, and impact</em></h2></div></div><div class="services-grid">{services.map((service, i) => <div><span>0{i + 1}</span><div><h3>{service}</h3><p>{[
+    'Defining unique positioning, uncovering growth opportunities, and turning insights into actionable strategies.',
+    'Integrated marketing, storytelling, and PR campaigns that elevate your brand and build lasting trust.',
+    'Curated meetings, strategic roundtables, and targeted opportunities with key industry decision-makers.',
+    'Collaborative initiatives, immersive experiences, and live or virtual events that create lasting impact.',
+  ][i]}</p></div></div>)}</div></div></section>
+  <section class="social-strip"><div class="wrap"><strong>Find us on <em>social</em></strong><div class="social-links"><a href="https://www.instagram.com/thetourismlab/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/company/thetourismlab/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></section>
 </Layout>

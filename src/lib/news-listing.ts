@@ -1,26 +1,25 @@
-import { assets } from './assets';
 import type { Topic, WordPressPost } from './wordpress';
 
 export const newsImages: Record<string, string> = {
-  'cruise-lines': assets.ship,
-  'ports-and-destinations': '/images/hero-port.webp',
-  'travel-and-tourism': '/images/hero-travel.webp',
-  sustainability: '/images/hero-sustainability.webp',
-  associations: assets.hero,
+  'cruise-lines': '/images/hero-explora-ii.jpg',
+  'ports-and-destinations': '/images/hero-antigua.jpg',
+  'travel-and-tourism': '/images/aerial-view-of-a-white-sand.jpg',
+  sustainability: '/images/hero-sustainability-ship.jpg',
+  associations: '/images/hero-world-traveller.jpg',
 };
 
-export const newsIntroductions: Record<string, { heading: string; emphasis: string; description: string }> = {
-  'cruise-lines': { heading: 'The latest from', emphasis: 'the cruise world', description: 'News from cruise lines, ports and industry associations — launches, expansions, new appointments and onboard experiences, curated by The Tourism Lab.' },
-  'ports-and-destinations': { heading: 'News from', emphasis: 'ports and destinations', description: 'Cruise port partnerships, first calls, new air links and infrastructure projects shaping destinations around the world, curated by The Tourism Lab.' },
-  'travel-and-tourism': { heading: 'News from', emphasis: 'travel and tourism', description: 'Events, air connectivity, destination performance and new appointments across the global travel industry, curated by The Tourism Lab.' },
-  sustainability: { heading: 'Sustainability and', emphasis: 'community engagement', description: 'How ports, destinations and industry associations are working together on sustainability, overtourism and long-term innovation, curated by The Tourism Lab.' },
-  associations: { heading: 'News from', emphasis: 'industry associations', description: 'Assemblies, awards, studies and leadership updates from MedCruise, CLIA, Seatrade Cruise, tourism boards and chambers of commerce, curated by The Tourism Lab.' },
+export const newsIntroductions: Record<string, { heading: string; emphasis: string; description: string; moreHeading: string }> = {
+  'cruise-lines': { heading: 'The latest from', emphasis: 'the cruise world', description: 'News from cruise lines, ports and industry associations — launches, expansions, new appointments and onboard experiences, curated by The Tourism Lab.', moreHeading: 'More cruise news' },
+  'ports-and-destinations': { heading: 'The latest', emphasis: 'developments', description: 'Cruise port partnerships, first calls, new air links and infrastructure projects shaping destinations around the world, curated by The Tourism Lab.', moreHeading: 'More port and destination news' },
+  'travel-and-tourism': { heading: 'The latest industry', emphasis: 'updates', description: 'Events, air connectivity, destination performance and new appointments across the global travel industry, curated by The Tourism Lab.', moreHeading: 'More travel and tourism news' },
+  sustainability: { heading: 'Responsible tourism and', emphasis: 'community engagement', description: 'How ports, destinations and industry associations are working together on sustainability, overtourism and long-term innovation, curated by The Tourism Lab.', moreHeading: 'More sustainability news' },
+  associations: { heading: 'Updates from across', emphasis: 'the industry', description: 'Assemblies, awards, studies and leadership updates from MedCruise, CLIA, Seatrade Cruise, tourism boards and chambers of commerce, curated by The Tourism Lab.', moreHeading: 'More association news' },
 };
 
 export function newsPeriods(topic: Topic, posts: WordPressPost[]) {
   if (topic.slug === 'sustainability') return [];
   const monthFilter = topic.slug === 'cruise-lines';
-  const periods = [...new Set(posts.map((post) => post.date.slice(0, monthFilter ? 7 : 4)))].sort().reverse();
+  const periods = [...new Set(posts.map((post) => post.date.slice(0, monthFilter ? 7 : 4)))].sort().reverse().slice(0, monthFilter ? 3 : 4);
   return periods.map((value) => ({
     value,
     label: monthFilter
