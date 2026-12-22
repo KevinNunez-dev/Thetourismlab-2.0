@@ -33,26 +33,48 @@ export const editorialCategory = 92;
 const origin = (import.meta.env.WORDPRESS_URL || 'https://thetourismlab.com').replace(/\/$/, '');
 let postsPromise: Promise<WordPressPost[]> | undefined;
 
+function postUrls(page: number): URL[] {
+  const primary = new URL(origin);
+  const hosts = [primary.host];
+  if (!primary.host.startsWith('www.')) hosts.push(`www.${primary.host}`);
+  const urls: URL[] = [];
+  for (const host of hosts) {
+    const pretty = new URL(`${primary.protocol}//${host}/wp-json/wp/v2/posts`);
+    pretty.search = new URLSearchParams({ per_page: '100', page: String(page), _embed: '1' }).toString();
+    urls.push(pretty);
+
+    const query = new URL(`${primary.protocol}//${host}/`);
+    query.search = new URLSearchParams({
+      rest_route: '/wp/v2/posts',
+      per_page: '100',
+      page: String(page),
+      _embed: '1',
+    }).toString();
+    urls.push(query);
+  }
+  return urls;
+}
+
 async function fetchAllPosts(): Promise<WordPressPost[]> {
   const posts: WordPressPost[] = [];
   let page = 1;
   let totalPages = 1;
   do {
-    const url = new URL('/wp-json/wp/v2/posts', origin);
-    url.search = new URLSearchParams({ per_page: '100', page: String(page), _embed: '1' }).toString();
     let response: Response | undefined;
     let lastError: Error | undefined;
-    for (let attempt = 1; attempt <= 3; attempt++) {
+    let acceptedUrl: URL | undefined;
+    for (const url of postUrls(page)) {
       try {
         response = await fetch(url, {
           headers: {
             Accept: 'application/json',
-            'User-Agent': 'TheTourismLabStaticBuilder/1.0',
           },
-          cache: 'no-store',
         });
         const contentType = response.headers.get('content-type')?.toLowerCase() || '';
-        if (response.ok && contentType.includes('json')) break;
+        if (response.ok && contentType.includes('json')) {
+          acceptedUrl = url;
+          break;
+        }
         const detail = contentType.includes('json')
           ? `HTTP ${response.status}`
           : `HTTP ${response.status}, non-JSON ${contentType || 'response'}`;
@@ -60,20 +82,19 @@ async function fetchAllPosts(): Promise<WordPressPost[]> {
       } catch (error) {
         lastError = error instanceof Error ? error : new Error(String(error));
       }
-      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
     }
-    if (!response || !response.ok || !response.headers.get('content-type')?.toLowerCase().includes('json')) {
-      throw lastError ?? new Error(`WordPress request returned an invalid response: ${url}`);
+    if (!response || !acceptedUrl || !response.ok || !response.headers.get('content-type')?.toLowerCase().includes('json')) {
+      throw lastError ?? new Error(`WordPress request returned an invalid response for page ${page}`);
     }
     let data: unknown;
     try {
       data = await response.json();
     } catch (error) {
-      throw new Error(`WordPress returned invalid JSON: ${url}`, { cause: error });
+      throw new Error(`WordPress returned invalid JSON: ${acceptedUrl}`, { cause: error });
     }
-    if (!Array.isArray(data)) throw new Error(`Unexpected WordPress response: ${url}`);
+    if (!Array.isArray(data)) throw new Error(`Unexpected WordPress response: ${acceptedUrl}`);
     const pages = Number(response.headers.get('x-wp-totalpages'));
-    if (!Number.isInteger(pages) || pages < 1) throw new Error(`Missing or invalid WordPress pagination header: ${url}`);
+    if (!Number.isInteger(pages) || pages < 1) throw new Error(`Missing or invalid WordPress pagination header: ${acceptedUrl}`);
     totalPages = pages;
     posts.push(...data as WordPressPost[]);
     page++;
