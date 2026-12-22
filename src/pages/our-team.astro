@@ -3,30 +3,144 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import { assets } from '../lib/assets';
 const core = [
-  { name: 'Laura González', role: 'Director of Business Development', image: assets.laura },
-  { name: 'Marité Zapater', role: 'Chief of Staff', image: assets.marite },
+  { name: 'Laura González', role: 'Director of Business Development', image: assets.laura, width: 526, height: 787 },
+  { name: 'Marité Zapater', role: 'Chief of Staff', image: assets.marite, width: 526, height: 787 },
 ];
 const contributors = [
-  { name: 'Luz Marina Espiau', role: 'Editorial Contributor', image: assets.luz },
-  { name: 'Gabriel Pinto', role: 'Editorial Contributor', image: assets.gabriel },
-  { name: 'Mario Špadina', role: 'Editorial Contributor', image: assets.mario },
+  { name: 'Luz Marina Espiau', role: 'Editorial Contributor', image: assets.luz, width: 525, height: 818 },
+  { name: 'Gabriel Pinto', role: 'Editorial Contributor', image: assets.gabriel, width: 524, height: 818 },
+  { name: 'Mario Špadina', role: 'Editorial Contributor', image: assets.mario, width: 524, height: 818 },
 ];
 ---
 <Layout title="Our Team">
   <PageHero eyebrow="HOME / OUR TEAM" title="Our Team" description="Strategy, storytelling, business development, and tourism expertise — all in one team." image={assets.teamHero} />
-  <section class="image-split founder-split team-canvas">
-    <img src={assets.founder} alt="Andrea Baigorria" />
-    <div class="image-split-copy"><p class="eyebrow">OUR FOUNDER</p><h2>Andrea <em>Baigorria</em></h2><p class="eyebrow">FOUNDER & CEO</p>
-      <p>Andrea Baigorria is an executive and entrepreneur with over 15 years of experience in communications, strategic marketing, and business development across the travel, tourism, and hospitality sectors.</p>
-      <p>Currently based in Miami, Florida, she is the Founder and CEO of The Tourism Lab, as well as the CEO of The Hospitality Studio, a platform focused on hospitality and experiences with a strategic lens on innovation, sustainability, and the development of the tourism ecosystem.</p>
-      <p>Throughout her career, Andrea has led communication and positioning strategies for cruise lines, airlines, ports, destinations, and hospitality groups, helping enhance their international visibility and promote sustainable tourism. She helps tourism brands translate complex ecosystems into clear strategies that attract the right travelers and partners.</p>
-    </div>
-  </section>
   <section class="section-pad section-tinted team-content"><div class="wrap team-canvas">
-    <div class="section-heading"><div><p class="eyebrow">MEET THE PEOPLE BEHIND THE TOURISM LAB</p><h2>One team, <em>many perspectives</em></h2></div><p>Strategy, storytelling, business development, and tourism expertise — all in one team focused on helping brands grow with clarity and purpose.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">MEET THE PEOPLE BEHIND THE TOURISM LAB</p><h2>One company,<br /><em>many perspectives</em></h2></div><p>We work together to help brands grow with clarity and purpose.</p></div>
+    <section class="image-split founder-split founder-body">
+      <img src={assets.founder} alt="Andrea Baigorria" />
+      <div class="image-split-copy"><p class="eyebrow">OUR FOUNDER</p><h2>Andrea <em>Baigorria</em></h2><p class="eyebrow">FOUNDER & CEO</p>
+        <p>Andrea Baigorria is an executive and entrepreneur with over 15 years of experience in communications, strategic marketing, and business development across the travel, tourism, and hospitality sectors.</p>
+        <p>Currently based in Miami, Florida, she is the Founder and CEO of The Tourism Lab, as well as the CEO of The Hospitality Studio, a platform focused on hospitality and experiences with a strategic lens on innovation, sustainability, and the development of the tourism ecosystem.</p>
+        <p>Throughout her career, Andrea has led communication and positioning strategies for cruise lines, airlines, ports, destinations, and hospitality groups, helping enhance their international visibility and promote sustainable tourism. She helps tourism brands translate complex ecosystems into clear strategies that attract the right travelers and partners.</p>
+      </div>
+    </section>
     <div class="team-label"><span>CORE TEAM</span><span>02</span></div>
-    <div class="portrait-grid core-team-grid">{core.map((person) => <article><img src={person.image} alt={person.name} loading="lazy" /><p class="tag">Core team</p><h3>{person.name}</h3><p>{person.role}</p></article>)}</div>
+    <div class="portrait-grid core-team-grid">{core.map((person) => <article><img src={person.image} alt={person.name} width={person.width} height={person.height} loading="lazy" /><p class="tag">Core team</p><h3>{person.name}</h3><p>{person.role}</p></article>)}</div>
     <div class="team-label"><span>EDITORIAL CONTRIBUTORS</span><span>03</span></div>
-    <div class="portrait-grid">{contributors.map((person) => <article><img src={person.image} alt={person.name} loading="lazy" /><p class="tag">Editorial series</p><h3>{person.name}</h3><p>{person.role}</p></article>)}</div>
+    <div class="portrait-grid contributor-grid">{contributors.map((person) => <article><img src={person.image} alt={person.name} width={person.width} height={person.height} loading="lazy" /><p class="tag">Editorial series</p><h3>{person.name}</h3><p>{person.role}</p></article>)}</div>
   </div></section>
 </Layout>
+
+<style>
+  .team-content > .team-canvas {
+    width: min(1200px, calc(100% - 120px)) !important;
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .founder-split > img {
+    display: block;
+    width: 600px !important;
+    height: 690px !important;
+    min-height: 690px !important;
+    max-height: 690px !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    background: #070a0d;
+  }
+
+  .founder-body {
+    width: 1200px;
+    max-width: 100%;
+    margin: 42px 0 0;
+    grid-template-columns: 600px 1fr;
+  }
+
+  .founder-body .image-split-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px 50px !important;
+  }
+
+  .team-content > .wrap > .section-heading {
+    margin-bottom: 0;
+    padding-top: 0;
+  }
+
+  .core-team-grid {
+    width: 100%;
+    max-width: 760px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .contributor-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .team-content .portrait-grid img {
+    display: block;
+    width: 100%;
+    height: 555px !important;
+    aspect-ratio: 526 / 787 !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+
+  .team-content .core-team-grid {
+    max-width: 760px;
+  }
+
+  .team-content .core-team-grid img {
+    width: 100%;
+  }
+
+  .team-content .contributor-grid img {
+    width: 100%;
+    height: 605px !important;
+    aspect-ratio: 525 / 818 !important;
+  }
+
+  @media (max-width: 720px) {
+    .team-content > .team-canvas {
+      width: calc(100% - 40px) !important;
+      max-width: none !important;
+    }
+
+    .founder-split > img {
+      width: 100% !important;
+      height: auto !important;
+      min-height: 360px !important;
+      max-height: 360px !important;
+    }
+
+    .founder-body {
+      width: 100%;
+      margin-top: 28px;
+      grid-template-columns: 1fr;
+    }
+
+    .founder-body .image-split-copy {
+      padding: 40px 20px !important;
+    }
+
+    .core-team-grid,
+    .contributor-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .team-content .portrait-grid img,
+    .team-content .contributor-grid img {
+      height: auto !important;
+      aspect-ratio: auto !important;
+    }
+  }
+
+  @media (max-width: 430px) {
+    .core-team-grid,
+    .contributor-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
