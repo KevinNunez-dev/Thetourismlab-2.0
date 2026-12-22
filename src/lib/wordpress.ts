@@ -40,9 +40,37 @@ async function fetchAllPosts(): Promise<WordPressPost[]> {
   do {
     const url = new URL('/wp-json/wp/v2/posts', origin);
     url.search = new URLSearchParams({ per_page: '100', page: String(page), _embed: '1' }).toString();
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`WordPress request failed (${response.status}): ${url}`);
-    const data: unknown = await response.json();
+    let response: Response | undefined;
+    let lastError: Error | undefined;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        response = await fetch(url, {
+          headers: {
+            Accept: 'application/json',
+            'User-Agent': 'TheTourismLabStaticBuilder/1.0',
+          },
+          cache: 'no-store',
+        });
+        const contentType = response.headers.get('content-type')?.toLowerCase() || '';
+        if (response.ok && contentType.includes('json')) break;
+        const detail = contentType.includes('json')
+          ? `HTTP ${response.status}`
+          : `HTTP ${response.status}, non-JSON ${contentType || 'response'}`;
+        lastError = new Error(`WordPress request failed (${detail}): ${url}`);
+      } catch (error) {
+        lastError = error instanceof Error ? error : new Error(String(error));
+      }
+      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+    }
+    if (!response || !response.ok || !response.headers.get('content-type')?.toLowerCase().includes('json')) {
+      throw lastError ?? new Error(`WordPress request returned an invalid response: ${url}`);
+    }
+    let data: unknown;
+    try {
+      data = await response.json();
+    } catch (error) {
+      throw new Error(`WordPress returned invalid JSON: ${url}`, { cause: error });
+    }
     if (!Array.isArray(data)) throw new Error(`Unexpected WordPress response: ${url}`);
     const pages = Number(response.headers.get('x-wp-totalpages'));
     if (!Number.isInteger(pages) || pages < 1) throw new Error(`Missing or invalid WordPress pagination header: ${url}`);
