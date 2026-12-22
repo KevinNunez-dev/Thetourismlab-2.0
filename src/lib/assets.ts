@@ -1,7 +1,7 @@
 export const assets = {
   logo: '/images/the-tourism-lab-logo-white.png',
   hero: '/images/hero-silver-nova.jpg',
-  homeHero: '/images/pexels-ushindinamegabe-14712768.jpg',
+  homeHero: '/images/hero-home.webp',
   homeEditorial: '/images/hero-azamara-journey.jpg',
   aboutHero: '/images/hero-sailing-cruise.png',
   teamHero: '/images/ocean-cruise-upscale-4x.jpg',
