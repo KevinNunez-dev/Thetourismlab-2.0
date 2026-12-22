@@ -3,7 +3,7 @@ import { assets } from '../lib/assets';
 const { showConnect = true } = Astro.props;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
-{showConnect && <section id="connect" class="connect-band" style={`--connect-image: url("${assets.ocean}")`}>
+{showConnect && <section id="connect" class="connect-band" style={`--connect-image: url("${assets.map}")`}>
   <div class="wrap connect-inner">
     <p class="eyebrow light">SUBSCRIBE</p>
     <h2>Let's <em>connect</em> the dots</h2>

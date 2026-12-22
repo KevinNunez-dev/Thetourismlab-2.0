@@ -11,7 +11,7 @@ export const assets = {
   ocean: '/images/ocean-ship.webp',
   map: '/images/world-map.webp',
   founder: '/images/founder.webp',
-  founderAlternate: '/images/founder-about.webp',
+  founderAlternate: '/images/founder.webp',
   laura: '/images/laura.webp',
   marite: '/images/marite.webp',
   luz: '/images/luz.webp',
