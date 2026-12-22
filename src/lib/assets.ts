@@ -1,7 +1,5 @@
-const uploads = 'https://thetourismlab.com/wp-content/uploads';
-
 export const assets = {
-  logo: `${uploads}/2026/05/thetourismlab-logo-vector-white.png`,
+  logo: '/images/the-tourism-lab-logo-white.png',
   hero: '/images/hero-silver-nova.jpg',
   homeHero: '/images/pexels-ushindinamegabe-14712768.jpg',
   homeEditorial: '/images/hero-azamara-journey.jpg',
