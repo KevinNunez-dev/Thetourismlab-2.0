@@ -319,7 +319,7 @@ h2{font-size:clamp(36px,3.8vw,56px)}
 .linkedin-icon::before{mask-image:url("/images/linkedin.svg");inset:9px!important}
 .team-canvas,.wrap.team-canvas{width:min(1200px,calc(100% - 120px));margin-inline:auto}
 .founder-split{background:#fff}
-.founder-split>img{height:420px;min-height:0!important;max-height:none!important;background:#070a0d;object-fit:cover!important;object-position:center 12%!important}
+.founder-split>img{height:420px;min-height:0!important;max-height:none!important;background:#070a0d;object-fit:cover!important;object-position:center 35%!important}
 .founder-split .image-split-copy{padding:62px 58px!important}
 .team-content{background:#fff}
 .team-content .section-heading{align-items:start}
